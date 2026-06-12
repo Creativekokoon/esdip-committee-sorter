@@ -272,7 +272,7 @@ const BOOTH_LINE = "Come find the right people at the <b>ESDIP booth</b> — and
 
 /* ---- email follow-up settings ---- */
 const CONTACT_EMAIL = "contact@creativekokoon.com";  /* EDIT: inbox results are emailed to */
-const FORM_ENDPOINT = "";                   /* OPTIONAL: paste a Formspree/Getform URL to STORE submissions automatically */
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwucFHy7umY2aXcJg-dVq_DUa9Yl8zz1y657DmAX6YwPDR1TEt_cVgzf0MDBoMcJWErMQ/exec";                   /* OPTIONAL: paste a Formspree/Getform URL to STORE submissions automatically */
 const PRIVACY_URL   = "";                   /* OPTIONAL: link to your privacy notice */
 
 /* ============================================================
@@ -394,11 +394,10 @@ function submitEmail(committee, second){
   const cap = document.getElementById('capture');
   if(FORM_ENDPOINT){
     msg.textContent="Sending…"; msg.className="cap-msg";
-    fetch(FORM_ENDPOINT,{ method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({ email, committee, runner_up:second, source:"ECDP booth", time:new Date().toISOString() }) })
-      .then(r=>{ cap.innerHTML = r.ok ? '<p class="cap-thanks">Thanks — we will be in touch.</p>'
-                                      : '<p class="cap-msg err">Something went wrong — please try again.</p>'; })
-      .catch(()=>{ cap.innerHTML='<p class="cap-msg err">Something went wrong — please try again.</p>'; });
+    const data = new URLSearchParams({ email, committee, runner_up:second, source:"ECDP booth", time:new Date().toISOString() });
+    fetch(FORM_ENDPOINT, { method:"POST", mode:"no-cors", body:data })
+      .then(()=>{ cap.innerHTML='<p class="cap-thanks">Thanks — we will be in touch.</p>'; })
+      .catch(()=>{ msg.textContent="No connection — please try again."; msg.className="cap-msg err"; });
   } else {
     const subject = encodeURIComponent("ESDIP committee finder — "+committee);
     const body = encodeURIComponent("My result: "+committee+"\nRunner-up: "+second+"\nMy email: "+email+"\n\n(Sent from the ECDP booth.)");
