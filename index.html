@@ -138,8 +138,8 @@
   .stamp{ font-size:12px; font-weight:600; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; margin:0; }
   .dx{ font-size:clamp(26px,4.6vw,38px); line-height:1.06; font-weight:800; letter-spacing:-.025em; margin:2px 0 6px; }
   .dx .em{color:var(--accent)}
-  .tag{ font-size:13px; font-weight:600; letter-spacing:.06em; color:var(--violet); text-transform:uppercase; margin:0 0 14px; }
-  .desc{ font-size:clamp(15px,2.2vw,17px); line-height:1.55; color:#4a3d4e; margin:0 0 18px; }
+  .tag{ font-size:13px; font-weight:600; letter-spacing:.06em; color:var(--violet); text-transform:uppercase; margin:0 0 22px; }
+  .desc{ font-size:clamp(15px,2.2vw,17px); line-height:1.55; color:#4a3d4e; margin:0 0 26px; }
   .diff{ font-size:14px; color:var(--muted); margin:0 0 14px; }
   .diff b{color:var(--ink); font-weight:600}
   .affin{ display:flex; flex-direction:column; gap:12px; margin:0 0 16px; }
@@ -151,7 +151,7 @@
   .cta{ background:#FFF1F6; border:1px solid #F6C9DA; border-radius:12px;
     padding:18px 20px; font-size:15px; color:#7a2347; line-height:1.55; margin:0 0 26px; }
   .cta b{color:var(--accent); font-weight:700}
-  .restart{ display:block; width:fit-content; margin:12px auto 0; font-size:13px; font-weight:600;
+  .restart{ display:block; width:fit-content; margin:18px auto 0; font-size:13px; font-weight:600;
     letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:none;
     border:1.5px solid var(--line); border-radius:11px; padding:13px 26px; cursor:pointer;
     transition:border-color .15s, color .15s, transform .08s; }
@@ -162,11 +162,11 @@
   /* ---- email follow-up ---- */
   .capture{ margin:0; padding-top:16px; border-top:1px solid var(--line); text-align:center; }
   .cap-q{ font-size:18px; font-weight:700; color:var(--ink); line-height:1.35; margin:0 0 12px; }
-  .cap-input{ width:100%; font-family:var(--font); font-size:15px; color:var(--ink); text-align:left;
+  .cap-input{ display:block; width:100%; max-width:360px; margin:0 auto; font-family:var(--font); font-size:15px; color:var(--ink); text-align:left;
     border:1.5px solid var(--line); border-radius:10px; padding:13px 14px; background:#fff; }
   .cap-input:focus{ outline:none; border-color:var(--accent); }
-  .cap-consent{ display:flex; gap:9px; align-items:flex-start; text-align:left; font-size:12.5px;
-    color:var(--muted); line-height:1.4; margin:10px 0 12px; cursor:pointer; }
+  .cap-consent{ display:inline-flex; gap:8px; align-items:center; text-align:left; font-size:12.5px;
+    color:var(--muted); line-height:1.4; margin:10px 0 14px; cursor:pointer; }
   .cap-consent input{ margin-top:1px; accent-color:var(--accent); width:16px; height:16px; flex:0 0 auto; }
   .cap-consent a{ color:var(--accent); }
   .cap-send{ display:block; width:fit-content; margin:0 auto; font-family:var(--font); font-size:15px;
@@ -176,7 +176,7 @@
   .cap-send:hover{ filter:brightness(1.07); }
   .cap-send:active{ transform:scale(.99); }
   .cap-send:focus-visible{ outline:3px solid var(--violet); outline-offset:2px; }
-  .cap-msg{ font-size:12.5px; color:var(--muted); margin:12px 0 0; min-height:1em; }
+  .cap-msg{ font-size:12.5px; color:var(--muted); margin:8px 0 0; min-height:0; }
   .cap-msg.err{ color:var(--accent-2); }
   .cap-thanks{ font-size:15px; font-weight:600; color:var(--ink); margin:16px 0 0; }
 
@@ -364,7 +364,7 @@ function result(){
 
   content.innerHTML = `
     <div class="result fade">
-      <h1 class="dx">You belong on the<br><span class="em">${top.name}</span></h1>
+      <h1 class="dx">You belong on the <span class="em">${top.name}</span></h1>
       <p class="tag">${top.tag}</p>
       <p class="desc">${top.desc}</p>
       <p class="diff">Differential: a strong affinity for the <b>${COMMITTEES[diffKey].name}</b> too.</p>
