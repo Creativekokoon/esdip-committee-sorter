@@ -306,7 +306,12 @@ const header   = document.getElementById('header');
 const progress = document.getElementById('progress');
 const fieldMeta= document.getElementById('fieldMeta');
 const metaLabel= document.getElementById('metaLabel');
-let idx = 0, scores = {}, answers = [];
+let idx = 0, scores = {}, answers = [], quiz = [];
+
+// Fisher–Yates: returns a shuffled copy, leaving QUESTIONS untouched
+function shuffle(arr){ const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a; }
 
 function intro(){
   header.classList.add('hidden');
@@ -322,15 +327,15 @@ function intro(){
   document.getElementById('go').addEventListener('click', start);
 }
 
-function start(){ idx=0; answers=[]; header.classList.remove('hidden'); render(); }
+function start(){ idx=0; answers=[]; quiz=shuffle(QUESTIONS); header.classList.remove('hidden'); render(); }
 function back(){ if(idx===0){ intro(); } else { idx--; render(); } }
 
 function render(){
-  const total = QUESTIONS.length;
+  const total = quiz.length;
   progress.style.width = (idx/total*100)+"%";
   metaLabel.textContent = "Committee finder";
   fieldMeta.innerHTML = `Field <b>${idx+1}</b> / ${total}`;
-  const Q = QUESTIONS[idx];
+  const Q = quiz[idx];
   content.innerHTML = `
     <div class="stage fade">
       <button class="back" id="back">← Back</button>
@@ -347,12 +352,12 @@ function render(){
 function choose(i){
   answers[idx]=i;
   idx++;
-  if(idx < QUESTIONS.length) render(); else analyze();
+  if(idx < quiz.length) render(); else analyze();
 }
 
 function tally(){
   scores={}; for(const k in COMMITTEES) scores[k]=0;
-  answers.forEach((sel,q)=>{ const w=QUESTIONS[q].options[sel].w; for(const k in w) scores[k]+=w[k]; });
+  answers.forEach((sel,q)=>{ const w=quiz[q].options[sel].w; for(const k in w) scores[k]+=w[k]; });
 }
 
 function analyze(){
