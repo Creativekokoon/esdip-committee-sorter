@@ -198,7 +198,7 @@
 </head>
 <body>
   <main class="slide" role="main">
-    <div class="label-strip"><span>ESDIP · ECDP</span></div>
+    <div class="label-strip"><span>ESDIP · ECDP 2026</span></div>
     <div class="panel">
       <div id="header" class="hidden">
         <div class="meta"><span id="metaLabel"></span><span id="fieldMeta"></span></div>
@@ -433,6 +433,24 @@ new MutationObserver(()=> fit()).observe(content, { childList:true });
 addEventListener('resize', ()=>{ if(document.activeElement && document.activeElement.id==='email') return; fit(); });
 addEventListener('orientationchange', ()=> setTimeout(fit, 180));
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+/* ---- tablet: keep the email field visible above the on-screen keyboard ---- */
+(function(){
+  const vv = window.visualViewport;
+  const card = document.querySelector('.slide');
+  function adjust(){
+    const email = document.getElementById('email');
+    if(!card) return;
+    if(!email || document.activeElement !== email || !vv){ card.style.transform=''; return; }
+    const r = email.getBoundingClientRect();
+    const visibleBottom = vv.offsetTop + vv.height;
+    const overlap = r.bottom - visibleBottom + 16;
+    card.style.transform = overlap > 0 ? 'translateY(' + (-overlap) + 'px)' : '';
+  }
+  if(vv){ vv.addEventListener('resize', adjust); vv.addEventListener('scroll', adjust); }
+  document.addEventListener('focusin',  e=>{ if(e.target && e.target.id==='email') setTimeout(adjust, 300); });
+  document.addEventListener('focusout', e=>{ if(e.target && e.target.id==='email' && card) card.style.transform=''; });
+})();
 
 intro();
 </script>
