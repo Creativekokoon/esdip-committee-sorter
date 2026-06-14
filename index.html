@@ -33,21 +33,9 @@
   html,body{height:100%}
   body{
     margin:0; font-family:var(--font); color:var(--ink);
-    background:
-      radial-gradient(900px 620px at 16% -12%, rgba(123,79,181,.42), transparent 60%),
-      radial-gradient(720px 520px at 112% 116%, rgba(232,81,127,.28), transparent 55%),
-      linear-gradient(160deg, var(--plum) 0%, var(--plum-2) 100%);
+    background: linear-gradient(165deg, #5b2b54 0%, #432d63 38%, #233057 72%, #15233d 100%);
     min-height:100svh; display:flex; align-items:center; justify-content:center;
     padding:var(--gap); overflow:hidden;
-  }
-  body::before{ /* faint scattered cells */
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background-image:
-      radial-gradient(circle at 12% 30%, rgba(246,166,192,.16) 0 7px, transparent 8px),
-      radial-gradient(circle at 80% 20%, rgba(123,79,181,.18) 0 9px, transparent 10px),
-      radial-gradient(circle at 65% 72%, rgba(246,166,192,.12) 0 6px, transparent 7px),
-      radial-gradient(circle at 28% 84%, rgba(123,79,181,.14) 0 8px, transparent 9px);
-    filter:blur(.3px);
   }
 
   /* ---- glass slide (card) ---- larger + roomier ---- */
@@ -233,8 +221,8 @@ const QUESTIONS = [
   { q:"A brand-new whole-slide scanner arrives in the lab. Your first instinct?",
     options:[
       {t:"Benchmark it against the others and write up the results.", w:{scientific:3, regulations:1}},
-      {t:"Book a hands-on session and teach the team how to use it.",     w:{educational:3, scientific:1}},
-      {t:"Check if it's validated for diagnostic use and meets standards.", w:{regulations:3, patients:1}},
+      {t:"Book a hands-on session and teach the team to use it.",     w:{educational:3, scientific:1}},
+      {t:"Check it's validated for diagnostic use and meets standards.", w:{regulations:3, patients:1}},
       {t:"Ask how it'll speed up results and care for patients.",     w:{patients:3, regulations:1}}, ]},
   { q:"An AI model flags a region on a slide. What do you want to know first?",
     options:[
